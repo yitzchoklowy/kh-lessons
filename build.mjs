@@ -34,7 +34,17 @@ const DOC = (body) => `<!doctype html>
 <html lang="he">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-${body}`;
+${body}${OUTLINE_BLOCK}`;
+
+/* The floating headings outline (owner rule 2026-10-07: every text page has one). The one
+   source is F:\dev\textlayer\outline.js, inlined here at build and never copied into this
+   repo. It lists a page's section headings (h2, h3) and stays hidden on a page with fewer
+   than three — most single-halacha pages are one drill and need none. */
+const OUTLINE_SRC = path.join(root, '..', 'textlayer', 'outline.js');
+const OUTLINE_BLOCK = fs.existsSync(OUTLINE_SRC)
+  ? '\n<script>\n' + fs.readFileSync(OUTLINE_SRC, 'utf8')
+    + '\nTextOutline.init({ root: document.body, headings: "h2,h3" });\n</script>\n'
+  : '';
 
 function include(html, depth = 0) {
   if (depth > 4) throw new Error('include nested too deep');
