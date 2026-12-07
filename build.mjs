@@ -37,7 +37,7 @@ const DOC = (body) => `<!doctype html>
 ${body}${OUTLINE_BLOCK}`;
 
 /* The floating headings outline (owner rule 2026-10-07: every text page has one). The one
-   source is F:\dev\textlayer\outline.js, inlined here at build and never copied into this
+   source is C:\dev\textlayer\outline.js, inlined here at build and never copied into this
    repo. It lists a page's section headings (h2, h3) and stays hidden on a page with fewer
    than three — most single-halacha pages are one drill and need none. */
 const OUTLINE_SRC = path.join(root, '..', 'textlayer', 'outline.js');
